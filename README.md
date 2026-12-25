@@ -26,3 +26,4 @@ and monitored with Prometheus and Grafana.
 `IMAGE_PREFIX` and `IMAGE_TAG` in `k8s/` are filled in by Jenkins with the DockerHub username and build number.
 
 After deployment: application on port 30080, Grafana on 30030, Prometheus on 30090.
+Course project for CSC336.
