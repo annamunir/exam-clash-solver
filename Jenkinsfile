@@ -172,7 +172,7 @@ pipeline {
                     kubectl -n monitoring create configmap grafana-dashboards \
                         --from-file=exam-clash-solver.json=monitoring/dashboard.json \
                         --dry-run=client -o yaml | kubectl apply -f -
-                    kubectl apply -f monitoring/
+                    kubectl apply -f monitoring/10-kube-state-metrics.yaml -f monitoring/20-prometheus.yaml -f monitoring/30-grafana.yaml
                     for d in kube-state-metrics prometheus grafana; do
                         kubectl -n monitoring rollout status deployment/$d --timeout=420s
                     done
