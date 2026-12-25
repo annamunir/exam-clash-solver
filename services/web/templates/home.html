@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 id="tagline">Plan exams with no clashes</h1>
+<div class="columns">
+  <section>
+    <h2>Courses <span id="course-count">{{ courses|length }}</span></h2>
+    {% if courses %}
+    <table id="courses">
+      <thead><tr><th>Code</th><th>Title</th><th>Student groups</th><th></th></tr></thead>
+      <tbody>
+      {% for c in courses %}
+        <tr id="course-{{ c.code }}">
+          <td class="code">{{ c.code }}</td><td>{{ c.title }}</td>
+          <td>{% for g in c.groups %}<span class="group">{{ g }}</span> {% endfor %}</td>
+          <td><form method="post" action="{{ url_for('delete_course', code=c.code) }}">
+            <button class="quiet" aria-label="Remove {{ c.code }}">Remove</button></form></td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    {% else %}<p>No courses yet. Add one, or load the sample courses.</p>{% endif %}
+  </section>
+  <aside>
+    <form method="post" action="{{ url_for('generate') }}" class="panel main-panel">
+      <h2>Make a timetable</h2>
+      <div class="row">
+        <label>Exam days <input id="days" name="days" type="number" min="1" max="14" value="5" required></label>
+        <label>Papers per day <input id="slots" name="slots" type="number" min="1" max="4" value="2" required></label>
+      </div>
+      <label>Combinations to try <input id="attempts" name="attempts" type="number" min="1" max="5000" value="1000" required></label>
+      <button id="generate">Generate timetable</button>
+    </form>
+    <form method="post" action="{{ url_for('add_course') }}" class="panel">
+      <h2>Add a course</h2>
+      <label>Course code <input id="code" name="code" placeholder="CSC336" required></label>
+      <label>Title <input id="title" name="title" maxlength="100" required></label>
+      <label>Student groups, separated by commas <input id="groups" name="groups" placeholder="BSE-7A, BSE-7B" required></label>
+      <button id="add-course">Add course</button>
+    </form>
+    <form method="post" action="{{ url_for('sample') }}"><button id="load-sample" class="quiet">Load sample courses</button></form>
+  </aside>
+</div>
+{% endblock %}

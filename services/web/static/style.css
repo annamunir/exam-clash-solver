@@ -1,0 +1,27 @@
+:root{--ink:#17302b;--soft:#5b6f6a;--line:#d5dfdb;--bg:#f3f7f5;--card:#fff;--key:#0b6b57;--key-soft:#dcefe9;--bad:#a3301f;--bad-soft:#fbe6e1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+header{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:baseline;padding:16px 28px;background:var(--ink)}
+header a{color:#cfe3dc;text-decoration:none;margin-right:16px}header .brand{color:#fff;font-weight:700;font-size:19px}
+main{max-width:1180px;margin:0 auto;padding:20px 28px}
+h1{font-size:28px;margin:8px 0 18px}h2{font-size:18px;margin:0 0 12px}
+.columns{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:32px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{color:var(--soft);font-size:14px}
+.code{font-weight:600}
+.group{display:inline-block;background:var(--key-soft);border-radius:4px;padding:0 6px;font-size:13px;white-space:nowrap}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px;margin-bottom:18px}
+.main-panel{border-color:var(--key)}
+.row{display:flex;gap:12px}.row label{flex:1}
+label{display:block;font-size:14px;margin-bottom:12px}
+input{display:block;width:100%;margin-top:4px;padding:9px;border:1px solid #9fb2ac;border-radius:6px;font:inherit}
+button{background:var(--key);color:#fff;border:0;border-radius:6px;padding:10px 16px;font:600 15px inherit;font-family:inherit;cursor:pointer}
+button:hover{background:#075443}button.quiet{background:none;color:var(--key);padding:2px 0;text-decoration:underline}
+:focus-visible{outline:3px solid #e0a526;outline-offset:2px}
+.flash{padding:10px 14px;border-radius:6px}.good{background:var(--key-soft)}.bad{background:var(--bad-soft);color:var(--bad)}
+.scroll{overflow-x:auto}
+.grid{background:var(--card);table-layout:fixed;min-width:560px}.grid th:first-child{width:80px}.grid td,.grid th{border:1px solid var(--line)}
+.exam{padding:4px 0 8px}.note{color:var(--soft)}a{color:var(--key)}
+footer{max-width:1180px;margin:0 auto;padding:16px 28px 32px;color:var(--soft);font-size:14px}
+@media(max-width:820px){.columns{grid-template-columns:1fr}main,header,footer{padding-left:16px;padding-right:16px}}

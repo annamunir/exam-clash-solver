@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Past timetables{% endblock %}
+{% block content %}
+<h1>Past timetables</h1>
+{% if items %}
+<div class="scroll"><table id="history">
+  <thead><tr><th>Timetable</th><th>Created</th><th>Days &times; papers</th><th>Clashes</th><th>Solved by</th></tr></thead>
+  <tbody>{% for t in items %}
+    <tr><td><a href="{{ url_for('timetable', timetable_id=t.id) }}">Timetable {{ t.id }}</a></td><td>{{ t.created_at }}</td>
+    <td>{{ t.days }} &times; {{ t.slots }}</td><td>{{ t.clashes }}</td><td>{{ t.solved_by }}</td></tr>
+  {% endfor %}</tbody>
+</table></div>
+{% else %}<p>Nothing here yet. Generate a timetable first.</p>{% endif %}
+{% endblock %}

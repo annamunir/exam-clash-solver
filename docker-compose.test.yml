@@ -1,0 +1,69 @@
+# Temporary copy of the whole application, used only for the Selenium tests.
+# Jenkins sets IMAGE_PREFIX (DockerHub username) and IMAGE_TAG (build number).
+name: exam-clash-test
+
+x-health: &health
+  interval: 3s
+  timeout: 3s
+  retries: 30
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment: &db
+      POSTGRES_USER: exam
+      POSTGRES_PASSWORD: test-only
+      POSTGRES_DB: exam
+    healthcheck:
+      <<: *health
+      test: ["CMD-SHELL", "pg_isready -U exam -d exam -h 127.0.0.1"]
+
+  courses:
+    image: ${IMAGE_PREFIX}/exam-courses:${IMAGE_TAG}
+    environment:
+      DATABASE_URL: postgresql://exam:test-only@postgres:5432/exam
+    depends_on:
+      postgres: {condition: service_healthy}
+    healthcheck:
+      <<: *health
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:5001/ready')"]
+
+  scheduler:
+    image: ${IMAGE_PREFIX}/exam-scheduler:${IMAGE_TAG}
+    environment:
+      DATABASE_URL: postgresql://exam:test-only@postgres:5432/exam
+      COURSES_URL: http://courses:5001
+    depends_on:
+      courses: {condition: service_healthy}
+    healthcheck:
+      <<: *health
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:5002/ready')"]
+
+  web:
+    image: ${IMAGE_PREFIX}/exam-web:${IMAGE_TAG}
+    environment:
+      COURSES_URL: http://courses:5001
+      SCHEDULER_URL: http://scheduler:5002
+    depends_on:
+      scheduler: {condition: service_healthy}
+    healthcheck:
+      <<: *health
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:5000/health')"]
+
+  chrome:
+    image: selenium/standalone-chrome:latest
+    shm_size: 1gb
+
+  tests:
+    build: ./functional-tests
+    image: exam-functional-tests:local
+    profiles: ["tests"]
+    environment:
+      APP_URL: http://web:5000
+      SELENIUM_URL: http://chrome:4444/wd/hub
+      DEMO_FAIL: ${DEMO_FAIL:-0}
+    volumes:
+      - ./reports/functional:/reports
+    depends_on:
+      web: {condition: service_healthy}
+      chrome: {condition: service_started}
